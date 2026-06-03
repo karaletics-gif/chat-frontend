@@ -1,70 +1,334 @@
-# Getting Started with Create React App
+# Real-Time Chat Application Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React.js frontend for a real-time one-to-one chat application powered by Node.js, MongoDB, JWT Authentication, and Socket.IO.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+* User Registration
+* User Login
+* JWT Authentication
+* Real-Time Messaging
+* User List Sidebar
+* Chat History
+* Auto Scroll to Latest Message
+* Online User Communication
+* Responsive Layout
+* Socket.IO Integration
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* React.js
+* React Router DOM
+* Axios
+* Socket.IO Client
+* JavaScript (ES6+)
+* HTML5
+* CSS3
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Project Structure
 
-### `npm run build`
+```text
+chat-frontend/
+│
+├── public/
+│
+├── src/
+│   ├── pages/
+│   │   ├── Login.js
+│   │   ├── Register.js
+│   │   └── Chat.js
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
+│   ├── App.js
+│   ├── index.js
+│   └── App.css
+│
+├── package.json
+├── .gitignore
+└── README.md
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Before running the frontend, make sure:
 
-### `npm run eject`
+* Node.js is installed
+* Backend server is running
+* MongoDB is connected
+* Backend API is available
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Example:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```text
+Backend URL:
+http://localhost:5000
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Installation
 
-## Learn More
+Clone repository:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+git clone <repository-url>
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+cd chat-frontend
+```
 
-### Code Splitting
+Install dependencies:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm install
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Environment Configuration
 
-### Making a Progressive Web App
+Update API base URL inside:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+src/services/api.js
+```
 
-### Advanced Configuration
+Example:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```javascript
+import axios from 'axios';
 
-### Deployment
+const API = axios.create({
+    baseURL: 'http://localhost:5000/api'
+});
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+export default API;
+```
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Running Application
+
+Development Mode
+
+```bash
+npm start
+```
+
+Application will start on:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Build for Production
+
+```bash
+npm run build
+```
+
+Production build will be generated inside:
+
+```text
+build/
+```
+
+---
+
+# Application Flow
+
+## Registration
+
+User creates an account using:
+
+```text
+/register
+```
+
+---
+
+## Login
+
+User authenticates using:
+
+```text
+/
+```
+
+JWT token is stored in:
+
+```javascript
+localStorage
+```
+
+---
+
+## Chat
+
+After successful login:
+
+```text
+/chat
+```
+
+User can:
+
+* View all users
+* Select a user
+* View chat history
+* Send messages
+* Receive messages instantly
+
+---
+
+# Socket.IO Events
+
+## Join
+
+```javascript
+socket.emit(
+    'join',
+    userId
+);
+```
+
+---
+
+## Send Message
+
+```javascript
+socket.emit(
+    'privateMessage',
+    {
+        senderId,
+        receiverId,
+        message
+    }
+);
+```
+
+---
+
+## Receive Message
+
+```javascript
+socket.on(
+    'newMessage',
+    (data) => {
+        console.log(data);
+    }
+);
+```
+
+---
+
+# Authentication
+
+JWT token is stored after login:
+
+```javascript
+localStorage.setItem(
+    'token',
+    token
+);
+```
+
+User details:
+
+```javascript
+localStorage.setItem(
+    'userId',
+    user._id
+);
+
+localStorage.setItem(
+    'userName',
+    user.name
+);
+```
+
+---
+
+# Available Scripts
+
+Start development server:
+
+```bash
+npm start
+```
+
+Run tests:
+
+```bash
+npm test
+```
+
+Create production build:
+
+```bash
+npm run build
+```
+
+---
+
+# Dependencies
+
+```json
+{
+  "axios": "^latest",
+  "react-router-dom": "^latest",
+  "socket.io-client": "^latest"
+}
+```
+
+---
+
+# Future Enhancements
+
+* Online/Offline Status
+* Typing Indicators
+* Read Receipts
+* Dark Mode
+* Group Chat
+* Media Sharing
+* Voice Messages
+* Push Notifications
+* Emoji Support
+* User Profile Management
+
+---
+
+# Backend Repository
+
+This frontend requires the corresponding Node.js backend application.
+
+Backend Features:
+
+* JWT Authentication
+* MongoDB Database
+* Socket.IO Server
+* Message Storage
+* User Management
+
+---
+
+# Author
+
+Ajeet Kumar
+
+Senior PHP Developer | React & Node.js Learner
+
+---
+
+# License
+
+MIT License
